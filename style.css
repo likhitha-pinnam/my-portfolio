@@ -434,5 +434,23 @@ body.dark-mode footer {
     color: #e2e8f0;
 }
 
+/* Final mobile navigation fix */
+
+@media (max-width: 600px) {
+
+    #menu-toggle {
+        display: block;
+    }
+
+    .nav-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+}
+
+
 
 
