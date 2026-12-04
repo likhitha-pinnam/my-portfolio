@@ -142,18 +142,48 @@ footer {
     padding: 20px;
 }
 
-/* Mobile responsiveness */
+
+/* Responsive Navigation */
 
 @media (max-width: 600px) {
 
     nav {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #menu-toggle {
+        display: block;
     }
 
     nav ul {
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        padding: 0;
+        margin: 10px 0;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 10px 5px;
+    }
+
+    #theme-toggle {
+        align-self: flex-start;
+        margin-top: 8px;
     }
 
     #home h1 {
@@ -164,6 +194,7 @@ footer {
         padding: 35px 6%;
     }
 }
+
 
 /* Skills Section */
 
@@ -298,5 +329,110 @@ footer {
 .contact-card a:hover {
     background-color: #1e3a8a;
 }
+
+/* Navigation Menu Button */
+
+#menu-toggle {
+    display: none;
+    font-size: 24px;
+    border: none;
+    background: transparent;
+    color: #1e3a8a;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+
+/* =================================
+   DARK MODE - FINAL STYLING
+================================= */
+
+body.dark-mode {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+/* Navigation */
+
+body.dark-mode header {
+    background-color: #1e293b;
+}
+
+body.dark-mode nav h2,
+body.dark-mode nav a {
+    color: #e2e8f0;
+}
+
+body.dark-mode #menu-toggle {
+    color: white;
+}
+
+/* Headings and paragraphs */
+
+body.dark-mode section h2 {
+    color: #93c5fd;
+}
+
+body.dark-mode p {
+    color: #cbd5e1;
+}
+
+/* Home section */
+
+body.dark-mode #home {
+    background-color: #1e3a8a;
+}
+
+body.dark-mode #home h1,
+body.dark-mode #home h2 {
+    color: white;
+}
+
+/* Skills section */
+
+body.dark-mode .skill-card {
+    background-color: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark-mode .skill-card h3 {
+    color: #93c5fd;
+}
+
+body.dark-mode .skill-card p,
+body.dark-mode #skills li {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+/* Projects section */
+
+body.dark-mode .project-card {
+    background-color: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark-mode .project-card h3,
+body.dark-mode .project-card h4 {
+    color: #93c5fd;
+}
+
+/* Contact section */
+
+body.dark-mode .contact-card {
+    background-color: #1e293b;
+    color: #e2e8f0;
+}
+
+body.dark-mode .contact-card h3 {
+    color: #93c5fd;
+}
+
+/* Footer */
+
+body.dark-mode footer {
+    background-color: #020617;
+    color: #e2e8f0;
+}
+
 
 
