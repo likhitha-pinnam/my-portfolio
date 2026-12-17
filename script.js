@@ -255,3 +255,62 @@ if (contactForm && formStatus) {
 
 }
 
+// ======================================
+// 5. SCROLL REVEAL ANIMATION
+// ======================================
+
+// Select elements to animate
+
+const revealElements = document.querySelectorAll(
+    "main section, .skill-card, .project-card, .contact-card, .contact-form-container"
+);
+
+
+// Check browser support
+
+if (!("IntersectionObserver" in window)) {
+
+    revealElements.forEach(function(element) {
+        element.classList.add("is-visible");
+    });
+
+} else {
+
+    // Create observer
+
+    const revealObserver = new IntersectionObserver(
+
+        function(entries, observer) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12
+        }
+
+    );
+
+    // Observe every selected element
+
+    revealElements.forEach(function(element) {
+
+        element.classList.add("scroll-reveal");
+
+        revealObserver.observe(element);
+
+    });
+
+}
+
