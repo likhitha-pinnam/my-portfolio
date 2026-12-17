@@ -456,6 +456,119 @@ body.dark-mode footer {
     display: none !important;
 }
 
+/* =================================
+   CONTACT FORM
+================================= */
+
+.contact-form-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.contact-form-container h3 {
+    color: #1e3a8a;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+}
+
+.submit-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background-color: #1e3a8a;
+}
+
+.form-status {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.form-status.success {
+    color: #15803d;
+}
+
+/* Dark Mode Support */
+
+body.dark-mode .contact-form-container {
+    background-color: #1e293b;
+}
+
+body.dark-mode .contact-form-container h3,
+body.dark-mode .form-group label {
+    color: #93c5fd;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background-color: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .form-group textarea::placeholder {
+    color: #cbd5e1;
+}
+
+/* Mobile Design */
+
+@media (max-width: 600px) {
+
+    .contact-form-container {
+        padding: 20px;
+        margin: 25px 10px;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
+
+}
+
+
 
 
 

@@ -164,3 +164,94 @@ projectFilterButtons.forEach(function(button) {
     });
 
 });
+
+/* ======================================
+   4. CONTACT FORM WITH FORMSPREE
+====================================== */
+
+const contactForm =
+    document.getElementById("contact-form");
+
+const formStatus =
+    document.getElementById("contact-form-status");
+
+if (contactForm && formStatus) {
+
+    contactForm.addEventListener("submit", async function(event) {
+
+        // Prevent normal form submission
+        event.preventDefault();
+
+        // Check form validation
+        if (!contactForm.checkValidity()) {
+
+            contactForm.reportValidity();
+
+            formStatus.textContent =
+                "Please enter valid information.";
+
+            formStatus.classList.remove("success");
+
+            return;
+        }
+
+        const submitButton =
+            contactForm.querySelector(".submit-button");
+
+        // Disable button while submitting
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        formStatus.textContent = "";
+        formStatus.classList.remove("success");
+
+        try {
+
+            // Send form details to Formspree
+            const response = await fetch(contactForm.action, {
+
+                method: "POST",
+
+                body: new FormData(contactForm),
+
+                headers: {
+                    Accept: "application/json"
+                }
+
+            });
+
+            if (response.ok) {
+
+                formStatus.textContent =
+                    "Thank you! Your message has been sent successfully.";
+
+                formStatus.classList.add("success");
+
+                contactForm.reset();
+
+            } else {
+
+                const result = await response.json();
+
+                formStatus.textContent =
+                    result.errors?.map(error => error.message).join(", ") ||
+                    "Unable to send your message. Please try again.";
+
+            }
+
+        } catch (error) {
+
+            formStatus.textContent =
+                "Network error. Please check your internet connection.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Send Message";
+
+        }
+
+    });
+
+}
+
