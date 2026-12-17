@@ -450,6 +450,11 @@ body.dark-mode footer {
     }
 
 }
+/* Hide filtered project cards */
+
+.project-card.hidden {
+    display: none !important;
+}
 
 
 

@@ -126,17 +126,46 @@
 
         
 
-        <!-- Projects Section -->
        
+<!-- Projects Section -->
+
 <section id="projects">
 
     <h2>My Projects</h2>
 
     <p>Here are some projects I have developed.</p>
 
+
+    <!-- PROJECT FILTER BUTTONS -->
+
+    <div class="project-filters">
+
+        <button class="filter-button active"
+                data-filter="all">
+            All
+        </button>
+
+        <button class="filter-button"
+                data-filter="chrome-extension">
+            Chrome Extensions
+        </button>
+
+        <button class="filter-button"
+                data-filter="web-development">
+            Web Development
+        </button>
+
+    </div>
+
+
+    <!-- PROJECT CARDS -->
+
     <div class="project-container">
 
-        <div class="project-card">
+        <!-- Project 1: YouTube Focus Mode -->
+
+        <div class="project-card"
+             data-category="chrome-extension">
 
             <h3>YouTube Focus Mode</h3>
 
@@ -159,12 +188,38 @@
                 HTML, CSS, JavaScript
             </p>
 
-            <a
-                href=https://github.com/likhitha-pinnam/youtube-focuse-mode
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link">
+            <a href="https://github.com/likhitha-pinnam/youtube-focus-mode"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="project-link">
                 View on GitHub
+            </a>
+
+        </div>
+
+
+        <!-- Project 2: Personal Portfolio -->
+
+        <div class="project-card"
+             data-category="web-development">
+
+            <h3>Personal Portfolio Website</h3>
+
+            <p>
+                A personal website showcasing my introduction,
+                technical skills and software projects.
+            </p>
+
+            <p>
+                <strong>Technologies:</strong>
+                HTML, CSS and JavaScript.
+            </p>
+
+            <a href="https://likhitha-pinnam.github.io/my-portfolio/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="project-link">
+                View Live Portfolio
             </a>
 
         </div>
@@ -172,7 +227,6 @@
     </div>
 
 </section>
-
 
         <!-- Contact Section -->
         

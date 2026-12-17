@@ -125,3 +125,42 @@ if (menuToggle && navLinks) {
     });
 
 }
+// ======================================
+// 3. PROJECT FILTERING
+// ======================================
+
+const projectFilterButtons =
+    document.querySelectorAll(".filter-button");
+
+const projectCards =
+    document.querySelectorAll(".project-card");
+
+projectFilterButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const selectedCategory = button.dataset.filter;
+
+        // Update active button
+        projectFilterButtons.forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Filter projects
+        projectCards.forEach(function(card) {
+
+            const projectCategory = card.dataset.category;
+
+            const shouldShow =
+                selectedCategory === "all" ||
+                selectedCategory === projectCategory;
+
+            card.classList.toggle("hidden", !shouldShow);
+
+        });
+
+    });
+
+});
